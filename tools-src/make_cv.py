@@ -81,7 +81,9 @@ def fmt(run, size, bold=False, color=None):
     if bold: rpr.append(OxmlElement('w:bCs'))
     if color: run.font.color.rgb = color
 
-def para(text='', size=10.5, bold=False, color=None, style=None, align=WD_ALIGN_PARAGRAPH.LEFT, after=2, before=0):
+# Justified on both edges. Run prep_font.py first: it installs the font without a tatweel
+# glyph so LibreOffice widens spaces instead of inserting kashida (which breaks ATS matching).
+def para(text='', size=10.5, bold=False, color=None, style=None, align=WD_ALIGN_PARAGRAPH.JUSTIFY, after=2, before=0):
     p = doc.add_paragraph(style=style)
     p._p.get_or_add_pPr().append(OxmlElement('w:bidi'))
     p.alignment = align
@@ -113,7 +115,7 @@ def bullet(text):
 para(CV['name'], 20, True, align=WD_ALIGN_PARAGRAPH.CENTER, after=0)
 para(CV['title'], 12.5, True, ACCENT, align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
 para(CV['contact'], 9.5, align=WD_ALIGN_PARAGRAPH.CENTER, after=6)
-heading('الملخص المهني'); para(CV['summary'], 10, align=WD_ALIGN_PARAGRAPH.LEFT)
+heading('الملخص المهني'); para(CV['summary'], 10, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 heading('أبرز الإنجازات')
 for a in CV['achievements']: bullet(a)
 heading('الخبرات العملية')
@@ -129,7 +131,7 @@ for t, d in CV['certs']: line(t, d)
 heading('الدورات التدريبية')
 for t, d in CV['courses']: line(t, d, bold=False, size=10)
 heading('المهارات')
-para(' • '.join(CV['skills']), 10, align=WD_ALIGN_PARAGRAPH.LEFT)
+para(' • '.join(CV['skills']), 10, align=WD_ALIGN_PARAGRAPH.JUSTIFY)
 para('اللغات: ' + CV['languages'], 10, after=0, before=3)  # kept under skills to stay on one page
 
 docx_path = out / 'cv-ats.docx'
